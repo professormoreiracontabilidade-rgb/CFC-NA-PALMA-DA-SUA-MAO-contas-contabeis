@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz CPC 00 - Professor Moreira</title>
+<meta name="theme-color" content="#5b0b14">
+<meta name="description" content="Quiz de Contabilidade para celular - Curso de Contabilidade Professor Moreira">
+<link rel="manifest" id="manifest-placeholder">
+<style>
+:root {
+  --bg1:#210006;
+  --bg2:#5b0b14;
+  --bg3:#8b1422;
+  --card:rgba(255,255,255,.12);
+  --card2:rgba(255,255,255,.18);
+  --text:#fff8f8;
+  --muted:#ffd6d6;
+  --ok:#1fa463;
+  --bad:#d92f43;
+  --gray:#6f6870;
+  --gold:#ffd36b;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial, Helvetica, sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(255,211,107,.18), transparent 32%),
+    linear-gradient(160deg,var(--bg1),var(--bg2) 48%,#2a0008);
+  min-height:100vh;
+}
+.app{
+  width:100%;
+  max-width:430px;
+  margin:0 auto;
+  min-height:100vh;
+  padding:14px;
+}
+.header{
+  text-align:center;
+  padding:20px 14px;
+  border-radius:28px;
+  background:linear-gradient(135deg,rgba(139,20,34,.90),rgba(55,0,10,.72));
+  box-shadow:0 18px 45px rgba(0,0,0,.35);
+  border:1px solid rgba(255,255,255,.18);
+  backdrop-filter:blur(10px);
+}
+.header h1{margin:0;font-size:1.45rem;line-height:1.15}
+.header p{margin:8px 0 0;color:var(--muted);font-size:.92rem}
+.panel{
+  margin-top:14px;
+  padding:14px;
+  border-radius:24px;
+  background:var(--card);
+  box-shadow:0 12px 32px rgba(0,0,0,.28);
+  border:1px solid rgba(255,255,255,.14);
+  backdrop-filter:blur(9px);
+}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  margin-bottom:12px;
+}
+.stat{
+  background:rgba(255,255,255,.12);
+  border-radius:18px;
+  padding:10px 6px;
+  text-align:center;
+  font-weight:800;
+  font-size:.9rem;
+}
+.stat span{display:block;font-size:.76rem;color:#ffdada;font-weight:600;margin-top:3px}
+.progressWrap{
+  height:13px;
+  background:rgba(255,255,255,.15);
+  border-radius:999px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.12);
+}
+.progressBar{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,#ffcc70,#c91d32,#ff758c);
+  border-radius:999px;
+  transition:width .35s ease;
+}
+.gridNums{
+  display:grid;
+  grid-template-columns:repeat(10,1fr);
+  gap:6px;
+  margin-top:12px;
+}
+.num{
+  border:0;
+  min-height:32px;
+  border-radius:10px;
+  color:white;
+  font-weight:900;
+  background:var(--gray);
+  cursor:pointer;
+  box-shadow:inset 0 -2px rgba(0,0,0,.18);
+}
+.num.active{outline:3px solid var(--gold); transform:scale(1.04)}
+.num.ok{background:var(--ok)}
+.num.bad{background:var(--bad)}
+.questionBox{
+  margin-top:14px;
+  padding:18px;
+  border-radius:24px;
+  background:rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.16);
+  transition:opacity .22s ease, transform .22s ease;
+}
+.questionBox.fade{opacity:.25; transform:translateX(8px)}
+.qcount{color:var(--gold);font-weight:900;margin-bottom:8px}
+.question{font-size:1.08rem;line-height:1.35;font-weight:800}
+.options{display:grid;gap:10px;margin-top:16px}
+.option{
+  width:100%;
+  text-align:left;
+  border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.96);
+  color:#2a0008;
+  border-radius:18px;
+  padding:14px 14px;
+  font-size:1rem;
+  line-height:1.25;
+  font-weight:800;
+  cursor:pointer;
+  box-shadow:0 8px 18px rgba(0,0,0,.20);
+  transition:transform .15s ease, border .15s ease, background .15s ease;
+}
+.option:hover{transform:translateY(-1px)}
+.option.selected{border:3px solid var(--gold); background:#fff4cd}
+.option.correct{background:#d9ffe8;border:3px solid var(--ok)}
+.option.wrong{background:#ffe0e5;border:3px solid var(--bad)}
+.comment{
+  display:none;
+  margin-top:14px;
+  background:rgba(255,255,255,.15);
+  border-left:5px solid var(--gold);
+  padding:13px;
+  border-radius:16px;
+  color:#fff2f2;
+  line-height:1.35;
+  font-size:.94rem;
+}
+.nav{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:14px;
+}
+.btn{
+  border:0;
+  border-radius:18px;
+  padding:14px 10px;
+  color:white;
+  font-weight:900;
+  font-size:1rem;
+  cursor:pointer;
+  background:linear-gradient(135deg,#6d0714,#b8172b);
+  box-shadow:0 10px 22px rgba(0,0,0,.28);
+}
+.btn.secondary{background:linear-gradient(135deg,#3b0008,#7d0d18)}
+.btn.light{background:linear-gradient(135deg,#8b1422,#d12b40)}
+.actions{display:grid;gap:10px;margin-top:12px}
+.printArea{margin-top:14px;display:grid;gap:10px}
+.footer{
+  margin:18px 0 8px;
+  text-align:center;
+  font-weight:900;
+  line-height:1.35;
+  color:white;
+  background:rgba(0,0,0,.22);
+  border:1px solid rgba(255,255,255,.15);
+  border-radius:20px;
+  padding:14px 10px;
+}
+.footer small{display:block;color:#ffdada;font-size:.92rem;margin-top:3px}
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.72);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  z-index:50;
+}
+.modal{
+  max-width:390px;
+  background:linear-gradient(145deg,#5b0b14,#240006);
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:26px;
+  padding:22px;
+  text-align:center;
+  box-shadow:0 20px 60px rgba(0,0,0,.55);
+}
+.modal h2{margin:0 0 10px}
+.modal p{color:#ffe2e2;line-height:1.4}
+.final{
+  display:none;
+  margin-top:14px;
+  padding:18px;
+  border-radius:24px;
+  background:rgba(255,255,255,.16);
+  text-align:center;
+  border:1px solid rgba(255,255,255,.18);
+}
+.final h2{margin:0 0 10px;color:var(--gold)}
+@media print {
+  body{background:white;color:black}
+  .app{max-width:100%;padding:0}
+  .header,.panel,.questionBox,.nav,.actions,.footer,.final{box-shadow:none}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="header">
+    <h1>Quiz CPC 00<br>Elementos Patrimoniais</h1>
+    <p>Estudo rápido para concursos • Professor Moreira</p>
+  </header>
+
+  <section class="panel">
+    <div class="stats">
+      <div class="stat" id="timer">00:00:00<span>Tempo</span></div>
+      <div class="stat" id="scoreOk">0<span>Acertos</span></div>
+      <div class="stat" id="scoreBad">0<span>Erros</span></div>
+    </div>
+    <div class="progressWrap"><div class="progressBar" id="progressBar"></div></div>
+    <div class="gridNums" id="gridNums"></div>
+  </section>
+
+  <main class="questionBox" id="questionBox">
+    <div class="qcount" id="qcount"></div>
+    <div class="question" id="question"></div>
+    <div class="options" id="options"></div>
+    <div class="comment" id="comment"></div>
+  </main>
+
+  <div class="nav">
+    <button class="btn secondary" onclick="voltar()">⬅ Voltar</button>
+    <button class="btn secondary" onclick="proxima()">Próxima ➡</button>
+  </div>
+
+  <div class="actions">
+    <button class="btn light" onclick="continuarManual()">Continuar de onde parou</button>
+    <button class="btn" onclick="recomecar()">Recomeçar Quiz</button>
+  </div>
+
+  <div class="printArea">
+    <button class="btn" onclick="imprimir(true)">✅ Imprimir PDF com respostas</button>
+    <button class="btn" onclick="imprimir(false)">✅ Imprimir PDF sem respostas</button>
+  </div>
+
+  <section class="final" id="finalBox"></section>
+
+  <footer class="footer">
+    Curso de Contabilidade Professor Moreira
+    <small>WhatsApp: (61) 98532-3574</small>
+  </footer>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <h2>Você deseja continuar de onde parou?</h2>
+    <p>Encontramos um progresso salvo neste celular.</p>
+    <div class="nav">
+      <button class="btn" onclick="continuarSalvo()">CONTINUAR</button>
+      <button class="btn secondary" onclick="recomecar()">RECOMEÇAR</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const questoes = [
+  {
+    "pergunta": "Segundo o CPC 00, qual é a definição formal de Ativo?",
+    "alternativas": [
+      "É um recurso econômico presente controlado pela entidade como resultado de eventos passados.",
+      "É uma obrigação presente de transferir recurso econômico.",
+      "É o valor residual após deduzir os passivos.",
+      "É apenas um bem físico pertencente à entidade."
+    ],
+    "correta": 0,
+    "comentario": "A alternativa correta é: É um recurso econômico presente controlado pela entidade como resultado de eventos passados. Esse conceito está alinhado ao conteúdo-base do CPC 00 e à classificação contábil exigida em provas de concursos."
+  },
+  {
+    "pergunta": "No CPC 00, o que é um recurso econômico?",
+    "alternativas": [
+      "É uma dívida que será paga no futuro.",
+      "É um direito que tem o potencial de produzir benefícios econômicos.",
+      "É qualquer despesa já reconhecida no resultado.",
+      "É somente dinheiro disponível no caixa."
+    ],
+    "correta": 1,
+    "comentario": "A alternativa correta é: É um direito que tem o potencial de produzir benefícios econômicos. Esse conceito está alinhado ao conteúdo-base do CPC 00 e à classificação contábil exigida em provas de concursos."
+  },
+  {
+    "pergunta": "Para um item ser considerado ativo, ele deve ter potencial de gerar:",
+    "alternativas": [
+      "Apenas despesa futura.",
+      "Somente obrigação presente.",
+      "Benefício econômico futuro.",
+      "Redução obrigatória do patrimônio líquido."
+    ],
+    "correta": 2,
+    "comentario": "A alternativa correta é: Benefício econômico futuro. Esse conceito está alinhado ao conteúdo-base do CPC 00 e à classificação contábil exigida em provas de concursos."
+  },
+  {
+    "pergunta": "Por que o estoque pode ser considerado um recurso controlado pela entidade?",
+    "alternativas": [
+      "Porque sempre pertence juridicamente aos sócios.",
+      "Porque não pode ser vendido antes de 12 meses.",
+      "Porque representa uma obrigação com fornecedores.",
+      "Porque a entidade pode decidir sobre sua venda, uso ou negociação."
+    ],
+    "correta": 3,
+    "comentario": "A alternativa correta é: Porque a entidade pode decidir sobre sua venda, uso ou negociação. Esse conceito está alinhado ao conteúdo-base do CPC 00 e à classificação contábil exigida em provas de concursos."
+  },
+  {
+    "pergunta": "Quais eventos passados podem originar um estoque?",
+    "alternativas": [
+      "A compra da mercadoria ou sua fabricação pela entidade.",
+      "O pagamento de dividendos aos sócios.",
+      "A contratação de empréstimo bancário.",
+      "A assinatura de contrato sem entrega de bens."
+    ],
+    "correta": 0,
+    "comentario": "A alternativa correta é: A compra da mercadoria ou sua fabricação pela entidade. Esse conceito está alinhado ao conteúdo-base do CPC 00 e à classificação contábil exigida em provas de concursos."
+  },
+  {
+    "pergunta": "A propriedade legal é indispensável para reconhecer um ativo?",
+    "alternativas": [
+      "Sim. Sem propriedade legal nunca há ativo.",
+      "Não. O requisito essencial é o controle do recurso econômico.",
+      "Sim. Somente bens registrados em cartório são ativos.",
+      "Não. Basta existir intenção de compra futura."
+    ],
+    "correta": 1,
+    "comentario": "A alternativa correta é: Não. O requisito essencial é o controle do recurso econômico. Esse conceito está alinhado ao conteúdo-base do CPC 00 e à classificação contábil exigida em provas de concursos."
+  },
+  {
+    "pergunta": "Qual exemplo mostra um ativo controlado sem propriedade legal plena?",
+    "alternativas": [
+      "Dividendos a pagar.",
+      "Fornecedores a prazo.",
+      "Arrendamento mercantil, quando a entidade controla o direito de uso.",
+      "Despesa de salários do mês."
+    ],
+    "correta": 2,
+    "comentario": "A alternativa correta é: Arrendamento mercantil, quando a entidade controla o direito de uso. Esse conceito está alinhado ao conteúdo-base do CPC 00 e à classificação contábil exigida em provas de concursos."
+  },
+  {
+    "pergunta": "Quais são exemplos de ativos intangíveis?",
+    "alternativas": [
+      "Estoques e mercadorias.",
+      "Caixa e bancos.",
+      "Fornecedores e empréstimos.",
+      "Patentes e softwares."
+    ],
+    "correta": 3,
+    "comentario": "A alternativa correta é: Patentes e softwares. Esse conceito está alinhado ao conteúdo-base do CPC 00 e à classificação contábil exigida em provas de concursos."
+  },
+  {
+    "pergunta": "Como um ativo pode ser obtido sem gasto financeiro direto?",
+    "alternativas": [
+      "Por meio de subvenção governamental ou doação.",
+      "Somente por pagamento à vista.",
+      "Somente por empréstimo bancário.",
+      "Por reconhecimento de despesa."
+    ],
+    "correta": 0,
+    "comentario": "A alternativa correta é: Por meio de subvenção governamental ou doação. Esse conceito está alinhado ao conteúdo-base do CPC 00 e à classificação contábil exigida em provas de concursos."
+  },
+  {
+    "pergunta": "Segundo o CPC 00, qual é a definição formal de Passivo?",
+    "alternativas": [
+      "É um recurso econômico controlado pela entidade.",
+      "É uma obrigação presente de transferir recurso econômico como resultado de eventos passados.",
+      "É o valor residual dos ativos depois dos passivos.",
+      "É todo bem físico usado pela empresa."
+    ],
+    "correta": 1,
+    "comentario": "A alternativa correta é: É uma obrigação presente de transferir recurso econômico como resultado de eventos passados. Esse conceito está alinhado ao conteúdo-base do CPC 00 e à classificação contábil exigida em provas de concursos."
+  },
+  {
+    "pergunta": "Qual é a diferença entre obrigação e vencimento no passivo?",
+    "alternativas": [
+      "Obrigação e vencimento significam exatamente a mesma coisa.",
+      "A obrigação só nasce no dia do pagamento.",
+      "A obrigação já existe; o vencimento é o prazo futuro para pagamento.",
+      "O vencimento elimina a existência do passivo."
+    ],
+    "correta": 2,
+    "comentario": "A alternativa correta é: A obrigação já existe; o vencimento é o prazo futuro para pagamento. Esse conceito está alinhado ao conteúdo-base do CPC 00 e à classificação contábil exigida em provas de concursos."
+  },
+  {
+    "pergunta": "Qual evento passado geralmente origina a conta Fornecedores?",
+    "alternativas": [
+      "A integralização de capital pelos sócios.",
+      "A venda à vista de mercadorias.",
+      "O recebimento de uma doação sem obrigação.",
+      "A compra de mercadorias a prazo."
+    ],
+    "correta": 3,
+    "comentario": "A alternativa correta é: A compra de mercadorias a prazo. Esse conceito está alinhado ao conteúdo-base do CPC 00 e à classificação contábil exigida em provas de concursos."
+  },
+  {
+    "pergunta": "Como é definido o Patrimônio Líquido?",
+    "alternativas": [
+      "É o valor residual dos ativos após a dedução dos passivos.",
+      "É o total de obrigações presentes da entidade.",
+      "É o total de despesas do período.",
+      "É o dinheiro existente no caixa."
+    ],
+    "correta": 0,
+    "comentario": "A alternativa correta é: É o valor residual dos ativos após a dedução dos passivos. Esse conceito está alinhado ao conteúdo-base do CPC 00 e à classificação contábil exigida em provas de concursos."
+  },
+  {
+    "pergunta": "O que caracteriza uma receita?",
+    "alternativas": [
+      "Redução de ativos que diminui o PL.",
+      "Aumento de ativos ou redução de passivos que aumenta o PL, exceto aporte de sócios.",
+      "Aporte de capital feito pelos sócios.",
+      "Pagamento de dividendos aos proprietários."
+    ],
+    "correta": 1,
+    "comentario": "A alternativa correta é: Aumento de ativos ou redução de passivos que aumenta o PL, exceto aporte de sócios. Esse conceito está alinhado ao conteúdo-base do CPC 00 e à classificação contábil exigida em provas de concursos."
+  },
+  {
+    "pergunta": "O que caracteriza uma despesa?",
+    "alternativas": [
+      "Aumento de ativo por venda de mercadoria.",
+      "Integralização de capital social.",
+      "Redução de ativos ou aumento de passivos que reduz o PL, exceto distribuição aos sócios.",
+      "Recebimento de empréstimo bancário."
+    ],
+    "correta": 2,
+    "comentario": "A alternativa correta é: Redução de ativos ou aumento de passivos que reduz o PL, exceto distribuição aos sócios. Esse conceito está alinhado ao conteúdo-base do CPC 00 e à classificação contábil exigida em provas de concursos."
+  },
+  {
+    "pergunta": "Qual diferença estrutural existe entre a Lei 6.404/76 e a visão IFRS/CPC?",
+    "alternativas": [
+      "A Lei não reconhece ativos circulantes.",
+      "A visão IFRS/CPC elimina o patrimônio líquido.",
+      "A Lei classifica todas as contas por ordem alfabética.",
+      "A Lei inclui o PL no grupo do Passivo; a visão IFRS/CPC trata Passivo e PL como elementos distintos."
+    ],
+    "correta": 3,
+    "comentario": "A alternativa correta é: A Lei inclui o PL no grupo do Passivo; a visão IFRS/CPC trata Passivo e PL como elementos distintos. Esse conceito está alinhado ao conteúdo-base do CPC 00 e à classificação contábil exigida em provas de concursos."
+  },
+  {
+    "pergunta": "Como o Ativo é estruturado no Balanço Patrimonial?",
+    "alternativas": [
+      "Em Ativo Circulante e Ativo Não Circulante.",
+      "Em Passivo Circulante e Não Circulante.",
+      "Em Receitas e Despesas.",
+      "Em Capital Social e Reservas."
+    ],
+    "correta": 0,
+    "comentario": "A alternativa correta é: Em Ativo Circulante e Ativo Não Circulante. Esse conceito está alinhado ao conteúdo-base do CPC 00 e à classificação contábil exigida em provas de concursos."
+  },
+  {
+    "pergunta": "Como o Passivo é estruturado no Balanço Patrimonial?",
+    "alternativas": [
+      "Em Ativo Circulante e Ativo Não Circulante.",
+      "Em Passivo Circulante, Passivo Não Circulante e Patrimônio Líquido.",
+      "Em receitas operacionais e não operacionais.",
+      "Em caixa, bancos e estoques."
+    ],
+    "correta": 1,
+    "comentario": "A alternativa correta é: Em Passivo Circulante, Passivo Não Circulante e Patrimônio Líquido. Esse conceito está alinhado ao conteúdo-base do CPC 00 e à classificação contábil exigida em provas de concursos."
+  },
+  {
+    "pergunta": "Em qual ordem as contas do Ativo são classificadas?",
+    "alternativas": [
+      "Em ordem crescente de exigibilidade.",
+      "Em ordem alfabética obrigatória.",
+      "Em ordem decrescente do grau de liquidez.",
+      "Em ordem decrescente do valor contábil."
+    ],
+    "correta": 2,
+    "comentario": "A alternativa correta é: Em ordem decrescente do grau de liquidez. Esse conceito está alinhado ao conteúdo-base do CPC 00 e à classificação contábil exigida em provas de concursos."
+  },
+  {
+    "pergunta": "O que significa ordem decrescente de liquidez no ativo?",
+    "alternativas": [
+      "As dívidas mais urgentes aparecem primeiro.",
+      "As contas de menor valor aparecem primeiro.",
+      "As despesas são apresentadas antes dos ativos.",
+      "As contas que viram dinheiro mais rapidamente aparecem primeiro."
+    ],
+    "correta": 3,
+    "comentario": "A alternativa correta é: As contas que viram dinheiro mais rapidamente aparecem primeiro. Esse conceito está alinhado ao conteúdo-base do CPC 00 e à classificação contábil exigida em provas de concursos."
+  },
+  {
+    "pergunta": "Empréstimos a pagar com vencimento após 12 meses ficam em qual grupo?",
+    "alternativas": [
+      "Passivo Não Circulante.",
+      "Ativo Circulante.",
+      "Patrimônio Líquido.",
+      "Receita Financeira."
+    ],
+    "correta": 0,
+    "comentario": "A alternativa correta é: Passivo Não Circulante. Esse conceito está alinhado ao conteúdo-base do CPC 00 e à classificação contábil exigida em provas de concursos."
+  },
+  {
+    "pergunta": "Contas a receber com prazo de 5 meses são classificadas como:",
+    "alternativas": [
+      "Ativo Não Circulante.",
+      "Ativo Circulante.",
+      "Passivo Circulante.",
+      "Patrimônio Líquido."
+    ],
+    "correta": 1,
+    "comentario": "A alternativa correta é: Ativo Circulante. Esse conceito está alinhado ao conteúdo-base do CPC 00 e à classificação contábil exigida em provas de concursos."
+  },
+  {
+    "pergunta": "Imóveis usados pela empresa por 10 anos são classificados como:",
+    "alternativas": [
+      "Ativo Circulante, sempre em Estoques.",
+      "Passivo Não Circulante.",
+      "Ativo Não Circulante, geralmente no Imobilizado.",
+      "Despesa antecipada."
+    ],
+    "correta": 2,
+    "comentario": "A alternativa correta é: Ativo Não Circulante, geralmente no Imobilizado. Esse conceito está alinhado ao conteúdo-base do CPC 00 e à classificação contábil exigida em provas de concursos."
+  },
+  {
+    "pergunta": "Por que seguro pago antecipadamente pode ser ativo?",
+    "alternativas": [
+      "Porque representa uma obrigação presente com terceiros.",
+      "Porque reduz diretamente o capital social.",
+      "Porque é sempre registrado como passivo circulante.",
+      "Porque representa direito de usufruir serviço ou benefício no futuro."
+    ],
+    "correta": 3,
+    "comentario": "A alternativa correta é: Porque representa direito de usufruir serviço ou benefício no futuro. Esse conceito está alinhado ao conteúdo-base do CPC 00 e à classificação contábil exigida em provas de concursos."
+  },
+  {
+    "pergunta": "Caixa e equivalentes de caixa pertencem a qual grupo?",
+    "alternativas": [
+      "Ativo Circulante.",
+      "Ativo Não Circulante.",
+      "Passivo Circulante.",
+      "Patrimônio Líquido."
+    ],
+    "correta": 0,
+    "comentario": "A alternativa correta é: Ativo Circulante. Esse conceito está alinhado ao conteúdo-base do CPC 00 e à classificação contábil exigida em provas de concursos."
+  },
+  {
+    "pergunta": "Capital Social é classificado em qual grupo?",
+    "alternativas": [
+      "Ativo Circulante.",
+      "Patrimônio Líquido.",
+      "Passivo Circulante.",
+      "Despesa operacional."
+    ],
+    "correta": 1,
+    "comentario": "A alternativa correta é: Patrimônio Líquido. Esse conceito está alinhado ao conteúdo-base do CPC 00 e à classificação contábil exigida em provas de concursos."
+  },
+  {
+    "pergunta": "Aplicação financeira com vencimento em 380 dias é classificada como:",
+    "alternativas": [
+      "Ativo Circulante.",
+      "Passivo Circulante.",
+      "Ativo Não Circulante.",
+      "Receita antecipada."
+    ],
+    "correta": 2,
+    "comentario": "A alternativa correta é: Ativo Não Circulante. Esse conceito está alinhado ao conteúdo-base do CPC 00 e à classificação contábil exigida em provas de concursos."
+  },
+  {
+    "pergunta": "A PECLD é apresentada junto a qual conta?",
+    "alternativas": [
+      "Capital Social, como reserva.",
+      "Fornecedores, como obrigação.",
+      "Caixa, como aumento de disponibilidade.",
+      "Clientes ou Contas a Receber, como conta redutora."
+    ],
+    "correta": 3,
+    "comentario": "A alternativa correta é: Clientes ou Contas a Receber, como conta redutora. Esse conceito está alinhado ao conteúdo-base do CPC 00 e à classificação contábil exigida em provas de concursos."
+  },
+  {
+    "pergunta": "Estoque com previsão de venda em 60 dias é classificado como:",
+    "alternativas": [
+      "Ativo Circulante.",
+      "Ativo Não Circulante.",
+      "Passivo Não Circulante.",
+      "Patrimônio Líquido."
+    ],
+    "correta": 0,
+    "comentario": "A alternativa correta é: Ativo Circulante. Esse conceito está alinhado ao conteúdo-base do CPC 00 e à classificação contábil exigida em provas de concursos."
+  },
+  {
+    "pergunta": "Perda estimada com desvalorização de estoque de curto prazo fica em qual grupo?",
+    "alternativas": [
+      "Passivo Circulante, junto aos fornecedores.",
+      "Ativo Circulante, junto ao estoque correspondente.",
+      "Patrimônio Líquido, como reserva.",
+      "Ativo Não Circulante, sempre no imobilizado."
+    ],
+    "correta": 1,
+    "comentario": "A alternativa correta é: Ativo Circulante, junto ao estoque correspondente. Esse conceito está alinhado ao conteúdo-base do CPC 00 e à classificação contábil exigida em provas de concursos."
+  }
+];
+
+const STORAGE_KEY = "quiz_professor_moreira_cpc00_v1";
+let atual = 0;
+let respostas = Array(questoes.length).fill(null);
+let segundos = 0;
+let intervalo = null;
+
+function estadoPadrao(){
+  return { atual:0, respostas:Array(questoes.length).fill(null), segundos:0 };
+}
+
+function salvar(){
+  const data = { atual, respostas, segundos, salvoEm:new Date().toISOString() };
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+function carregar(){
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return null;
+    const data = JSON.parse(raw);
+    if(!data || !Array.isArray(data.respostas)) return null;
+    return data;
+  } catch(e) { return null; }
+}
+
+function aplicarEstado(data){
+  atual = Number.isInteger(data.atual) ? data.atual : 0;
+  respostas = Array.isArray(data.respostas) ? data.respostas.slice(0, questoes.length) : Array(questoes.length).fill(null);
+  while(respostas.length < questoes.length) respostas.push(null);
+  segundos = Number.isInteger(data.segundos) ? data.segundos : 0;
+  render();
+}
+
+function temProgresso(data){
+  return data && (data.segundos > 0 || data.respostas.some(r => r !== null));
+}
+
+function continuarSalvo(){
+  document.getElementById("overlay").style.display = "none";
+  const data = carregar();
+  if(data) aplicarEstado(data);
+}
+
+function continuarManual(){
+  const data = carregar();
+  if(data) aplicarEstado(data);
+}
+
+function recomecar(){
+  localStorage.removeItem(STORAGE_KEY);
+  const padrao = estadoPadrao();
+  aplicarEstado(padrao);
+  document.getElementById("overlay").style.display = "none";
+  salvar();
+}
+
+function formatarTempo(s){
+  const h = String(Math.floor(s/3600)).padStart(2,"0");
+  const m = String(Math.floor((s%3600)/60)).padStart(2,"0");
+  const sec = String(s%60).padStart(2,"0");
+  return `${h}:${m}:${sec}`;
+}
+
+function calcular(){
+  let ok = 0, bad = 0, respondidas = 0;
+  respostas.forEach((r,i)=>{
+    if(r !== null){
+      respondidas++;
+      if(r === questoes[i].correta) ok++; else bad++;
+    }
+  });
+  return {ok,bad,respondidas};
+}
+
+function renderNumeros(){
+  const grid = document.getElementById("gridNums");
+  grid.innerHTML = "";
+  respostas.forEach((r,i)=>{
+    const b = document.createElement("button");
+    b.className = "num";
+    if(r !== null) b.classList.add(r === questoes[i].correta ? "ok" : "bad");
+    if(i === atual) b.classList.add("active");
+    b.textContent = i+1;
+    b.onclick = () => { atual = i; render(); salvar(); };
+    grid.appendChild(b);
+  });
+}
+
+function render(){
+  if(atual < 0) atual = 0;
+  if(atual >= questoes.length) atual = questoes.length - 1;
+  const q = questoes[atual];
+  document.getElementById("qcount").textContent = `Questão ${atual+1} de ${questoes.length}`;
+  document.getElementById("question").textContent = q.pergunta;
+  const options = document.getElementById("options");
+  options.innerHTML = "";
+  q.alternativas.forEach((alt,i)=>{
+    const btn = document.createElement("button");
+    btn.className = "option";
+    btn.innerHTML = `<strong>${String.fromCharCode(65+i)})</strong> ${alt}`;
+    if(respostas[atual] !== null){
+      if(i === q.correta) btn.classList.add("correct");
+      if(i === respostas[atual] && i !== q.correta) btn.classList.add("wrong");
+      if(i === respostas[atual]) btn.classList.add("selected");
+    }
+    btn.onclick = () => responder(i);
+    options.appendChild(btn);
+  });
+  const com = document.getElementById("comment");
+  if(respostas[atual] !== null){
+    com.style.display = "block";
+    com.innerHTML = `<strong>Comentário:</strong> ${q.comentario}`;
+  } else {
+    com.style.display = "none";
+    com.innerHTML = "";
+  }
+
+  const c = calcular();
+  document.getElementById("scoreOk").innerHTML = `${c.ok}<span>Acertos</span>`;
+  document.getElementById("scoreBad").innerHTML = `${c.bad}<span>Erros</span>`;
+  document.getElementById("timer").innerHTML = `${formatarTempo(segundos)}<span>Tempo</span>`;
+  document.getElementById("progressBar").style.width = `${Math.round((c.respondidas/questoes.length)*100)}%`;
+  renderNumeros();
+  renderFinal();
+}
+
+function responder(i){
+  respostas[atual] = i;
+  render();
+  salvar();
+}
+
+function animarTroca(callback){
+  const box = document.getElementById("questionBox");
+  box.classList.add("fade");
+  setTimeout(()=>{ callback(); box.classList.remove("fade"); }, 140);
+}
+
+function proxima(){
+  if(atual < questoes.length - 1) animarTroca(()=>{ atual++; render(); salvar(); });
+}
+
+function voltar(){
+  if(atual > 0) animarTroca(()=>{ atual--; render(); salvar(); });
+}
+
+function renderFinal(){
+  const c = calcular();
+  const final = document.getElementById("finalBox");
+  if(c.respondidas === questoes.length){
+    const perc = Math.round((c.ok/questoes.length)*100);
+    let msg = "Continue treinando para melhorar ainda mais.";
+    if(perc >= 80) msg = "Excelente desempenho! Você dominou muito bem o conteúdo.";
+    else if(perc >= 60) msg = "Bom desempenho! Revise os pontos em que errou.";
+    final.style.display = "block";
+    final.innerHTML = `<h2>Resultado Final</h2>
+      <p><strong>${c.ok}</strong> acertos e <strong>${c.bad}</strong> erros.</p>
+      <p>Aproveitamento: <strong>${perc}%</strong></p>
+      <p>${msg}</p>`;
+  } else {
+    final.style.display = "none";
+    final.innerHTML = "";
+  }
+}
+
+function imprimir(comRespostas){
+  const titulo = comRespostas ? "Material com respostas" : "Material sem respostas";
+  let corpo = "";
+  questoes.forEach((q,idx)=>{
+    corpo += `<div class="q"><h3>${idx+1}. ${escapeHtml(q.pergunta)}</h3>`;
+    q.alternativas.forEach((a,i)=>{
+      corpo += `<p><strong>${String.fromCharCode(65+i)})</strong> ${escapeHtml(a)}</p>`;
+    });
+    if(comRespostas){
+      corpo += `<div class="resp"><strong>Gabarito:</strong> ${String.fromCharCode(65+q.correta)}<br><strong>Comentário:</strong> ${escapeHtml(q.comentario)}</div>`;
+    }
+    corpo += `</div>`;
+  });
+  const win = window.open("", "_blank");
+  win.document.write(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>${titulo}</title>
+  <style>
+  body{font-family:Arial,Helvetica,sans-serif;margin:24px;color:#111}
+  h1{text-align:center;color:#6d0714}
+  .sub{text-align:center;margin-bottom:22px}
+  .q{page-break-inside:avoid;border:1px solid #ddd;border-radius:12px;padding:14px;margin:0 0 14px}
+  h3{margin-top:0;color:#43000a}
+  .resp{background:#fff1d4;border-left:5px solid #8b1422;padding:10px;border-radius:8px;margin-top:10px}
+  footer{text-align:center;margin-top:24px;font-weight:bold;color:#6d0714}
+  @media print{button{display:none}}
+  </style></head><body>
+  <button onclick="window.print()" style="padding:12px 18px;border:0;border-radius:10px;background:#8b1422;color:#fff;font-weight:bold">Imprimir / Salvar em PDF</button>
+  <h1>${titulo} - Quiz CPC 00</h1>
+  <div class="sub">Curso de Contabilidade Professor Moreira • WhatsApp: (61) 98532-3574</div>
+  ${corpo}
+  <footer>Curso de Contabilidade Professor Moreira<br>WhatsApp: (61) 98532-3574</footer>
+  </body></html>`);
+  win.document.close();
+}
+
+function escapeHtml(text){
+  return String(text).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));
+}
+
+function iniciarTimer(){
+  if(intervalo) clearInterval(intervalo);
+  intervalo = setInterval(()=>{
+    segundos++;
+    document.getElementById("timer").innerHTML = `${formatarTempo(segundos)}<span>Tempo</span>`;
+    salvar();
+  }, 1000);
+}
+
+function ativarPWA(){
+  const manifest = {
+    name:"Quiz Professor Moreira - CPC 00",
+    short_name:"Quiz CPC 00",
+    start_url:".",
+    display:"standalone",
+    background_color:"#210006",
+    theme_color:"#5b0b14",
+    icons:[]
+  };
+  const manifestBlob = new Blob([JSON.stringify(manifest)], {type:"application/json"});
+  document.getElementById("manifest-placeholder").setAttribute("href", URL.createObjectURL(manifestBlob));
+
+  if("serviceWorker" in navigator){
+    const swCode = `
+      const CACHE_NAME = "quiz-professor-moreira-cpc00-cache-v1";
+      self.addEventListener("install", event => {
+        event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(["./"])));
+        self.skipWaiting();
+      });
+      self.addEventListener("activate", event => self.clients.claim());
+      self.addEventListener("fetch", event => {
+        event.respondWith(fetch(event.request).then(resp => {
+          const copy = resp.clone();
+          caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
+          return resp;
+        }).catch(() => caches.match(event.request).then(r => r || caches.match("./"))));
+      });
+    `;
+    try {
+      const swBlob = new Blob([swCode], {type:"text/javascript"});
+      const swUrl = URL.createObjectURL(swBlob);
+      navigator.serviceWorker.register(swUrl).catch(()=>{});
+    } catch(e) {}
+  }
+}
+
+window.addEventListener("load", ()=>{
+  ativarPWA();
+  const data = carregar();
+  if(temProgresso(data)){
+    document.getElementById("overlay").style.display = "flex";
+    aplicarEstado(data);
+  } else {
+    render();
+    salvar();
+  }
+  iniciarTimer();
+});
+
+window.addEventListener("beforeunload", salvar);
+</script>
+</body>
+</html>
